@@ -1,0 +1,35 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "chickinfry",
+  "owner": {
+    "name": "Chickinfry",
+    "url": "https://chickinfry.dev"
+  },
+  "metadata": {
+    "description": "Official Chickinfry skills and plugin for AI coding agents",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "chickinfry",
+      "source": "./",
+      "description": "Build, validate, generate, and deploy Chickinfry applications with the chik CLI, .chik declarations, and generated TypeScript and Go SDKs.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Chickinfry",
+        "url": "https://chickinfry.dev"
+      },
+      "homepage": "https://chickinfry.dev",
+      "repository": "https://github.com/chickinfry/skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "chickinfry",
+        "chik",
+        "typescript",
+        "go",
+        "postgresql",
+        "sdk"
+      ]
+    }
+  ]
+}

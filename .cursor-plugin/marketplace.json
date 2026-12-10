@@ -1,0 +1,13 @@
+{
+  "name": "chickinfry",
+  "owner": {
+    "name": "Chickinfry"
+  },
+  "plugins": [
+    {
+      "name": "chickinfry",
+      "source": "./",
+      "description": "Build, validate, generate, and deploy Chickinfry applications with the chik CLI, .chik declarations, and generated TypeScript and Go SDKs."
+    }
+  ]
+}

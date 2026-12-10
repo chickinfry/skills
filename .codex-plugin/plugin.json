@@ -1,0 +1,49 @@
+{
+  "name": "chickinfry",
+  "version": "0.1.0",
+  "description": "Build, validate, generate, and deploy Chickinfry applications with the chik CLI, .chik declarations, and generated TypeScript and Go SDKs.",
+  "author": {
+    "name": "Chickinfry",
+    "url": "https://chickinfry.dev"
+  },
+  "homepage": "https://chickinfry.dev",
+  "repository": "https://github.com/chickinfry/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "chickinfry",
+    "chik",
+    "chik-lang",
+    "typescript",
+    "go",
+    "postgresql",
+    "sdk",
+    "backend",
+    "cli",
+    "deployments"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Chickinfry",
+    "shortDescription": "Build and deploy Chickinfry apps with chik CLI",
+    "longDescription": "Build, validate, generate, and deploy Chickinfry applications with the chik CLI, .chik declarations, PostgreSQL migrations, and generated TypeScript and Go SDKs.",
+    "developerName": "Chickinfry",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "websiteURL": "https://chickinfry.dev",
+    "privacyPolicyURL": "https://chickinfry.com/privacy",
+    "termsOfServiceURL": "https://chickinfry.com/terms",
+    "defaultPrompt": [
+      "Initialize a new Chickinfry app with a PostgreSQL table and TypeScript and Go SDKs",
+      "Add a new service operation to chik/api.chik and regenerate the server and clients",
+      "Preview a Chickinfry database migration and deployment with --dry-run"
+    ],
+    "brandColor": "#F2A91B",
+    "composerIcon": "./assets/chick-mark.svg",
+    "logo": "./assets/chick-mark.svg",
+    "screenshots": []
+  }
+}

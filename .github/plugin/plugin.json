@@ -1,0 +1,27 @@
+{
+  "name": "chickinfry",
+  "version": "0.1.0",
+  "description": "Build, validate, generate, and deploy Chickinfry applications with the chik CLI, .chik declarations, and generated TypeScript and Go SDKs.",
+  "author": {
+    "name": "Chickinfry",
+    "url": "https://chickinfry.dev"
+  },
+  "homepage": "https://chickinfry.dev",
+  "repository": "https://github.com/chickinfry/skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "chickinfry",
+    "chik",
+    "chik-lang",
+    "typescript",
+    "go",
+    "postgresql",
+    "sdk",
+    "backend",
+    "cli",
+    "deployments"
+  ],
+  "skills": [
+    "./skills/"
+  ]
+}
