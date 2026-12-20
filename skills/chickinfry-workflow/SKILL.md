@@ -2,7 +2,7 @@
 name: chickinfry-workflow
 description: Build, validate, generate, run, and deploy Chickinfry applications using the chik CLI and chik/*.chik declarations. Use when creating a Chickinfry project, editing declarations, generating server or SDK code, running locally, or preparing deployments.
 license: Apache-2.0
-compatibility: Requires the chik CLI, Node.js, and Go (when generating Go client SDKs).
+compatibility: Requires the verified 0.6.0 chik CLI with its matching TypeScript runtime, Node.js, and Go (when generating Go client SDKs). Older CLIs reject new .chik input.
 metadata:
   author: Chickinfry
   version: "0.1.0"
@@ -21,7 +21,7 @@ Published documentation:
 
 ## Core workflow
 
-1. Check the installed CLI:
+1. Check the installed CLI version before any .chik work. The verified combination is the 0.6.0 CLI with its matching TypeScript runtime (see https://chickinfry.dev/reference/support/). Older CLIs reject the new .chik declarations, so if `chik --version` reports anything older than 0.6.0, stop and tell the user to update the CLI instead of proceeding:
 
 ```sh
 chik --version

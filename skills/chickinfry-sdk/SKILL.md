@@ -2,7 +2,7 @@
 name: chickinfry-sdk
 description: Implement generated Chickinfry TypeScript server services and consume generated TypeScript and Go client SDKs and web clients. Use when writing service handlers in server/src/, querying PostgreSQL via ctx.db, or calling generated SDK methods.
 license: Apache-2.0
-compatibility: Requires the chik CLI, Node.js, and Go (for Go client SDKs).
+compatibility: Requires the verified 0.6.0 chik CLI with its matching TypeScript runtime, Node.js, and Go (for Go client SDKs).
 metadata:
   author: Chickinfry
   version: "0.1.0"
@@ -36,6 +36,8 @@ export class TodosService implements chik.TodosService {
 }
 ```
 
+> **Keep the example private.** Anyone who can reach this app's API can create and list todos. Use a dedicated development database with sample data. Add authentication and scope each operation to the caller's data before sharing it. See https://chickinfry.dev/guides/operation-security/ .
+
 Install the PostgreSQL driver in the server workspace when using a PostgreSQL database:
 
 ```sh
@@ -51,9 +53,15 @@ Create a typed client using `HttpTransport` and `createClient`:
 import { HttpTransport } from "../generated/typescript/http.js";
 import { createClient } from "../generated/typescript/client.js";
 
-const sdk = createClient(new HttpTransport("http://127.0.0.1:PORT"));
-const created = await sdk.todos.create({ title: "Review release checklist" });
-const list = await sdk.todos.list({});
+const [endpoint, title] = process.argv.slice(2);
+if (!endpoint) {
+  console.error("usage: node client/read-result/read-result.mjs <endpoint> [title]");
+  process.exit(2);
+}
+
+const sdk = createClient(new HttpTransport(endpoint));
+const result = title === undefined ? await sdk.todos.list({}) : await sdk.todos.create({ title });
+console.log(JSON.stringify(result));
 ```
 
 ## Go client SDK (`client/generated/go/`)
@@ -61,12 +69,37 @@ const list = await sdk.todos.list({});
 Create a typed Go client using `NewHTTPTransport` and `CreateClient`:
 
 ```go
-transport, err := client.NewHTTPTransport(endpoint)
-if err != nil {
-	return err
+package main
+
+import (
+	"context"
+	"encoding/json/v2"
+	"fmt"
+	"log"
+	"os"
+
+	client "example.com/my-app/client/generated/go"
+)
+
+func main() {
+	if len(os.Args) != 2 {
+		log.Fatal("usage: go run ./client/read-result <endpoint>")
+	}
+	transport, err := client.NewHTTPTransport(os.Args[1])
+	if err != nil {
+		log.Fatal(err)
+	}
+	sdk := client.CreateClient(transport)
+	result, err := sdk.Todos.List(context.Background(), client.TodosListInput{})
+	if err != nil {
+		log.Fatal(err)
+	}
+	data, err := json.Marshal(result)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(string(data))
 }
-sdk := client.CreateClient(transport)
-result, err := sdk.Todos.List(ctx, client.TodosListInput{})
 ```
 
 Run `go mod tidy` after generating Go SDK updates.

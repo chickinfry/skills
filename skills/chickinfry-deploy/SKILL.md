@@ -2,7 +2,7 @@
 name: chickinfry-deploy
 description: Link a Chickinfry project, preview and apply PostgreSQL schema migrations, deploy server and web clients, inspect status, and roll back safely using the chik CLI. Use when linking, migrating, deploying, or inspecting remote Chickinfry environments.
 license: Apache-2.0
-compatibility: Requires the chik CLI and an authenticated Chickinfry account for remote operations.
+compatibility: Requires the verified 0.6.0 chik CLI (matching TypeScript runtime) and an authenticated Chickinfry account for remote operations. Older CLIs reject new .chik input; see https://chickinfry.dev/reference/support/.
 metadata:
   author: Chickinfry
   version: "0.1.0"
@@ -40,6 +40,12 @@ chik diff
 
 ## 2. Database migrations (preview first)
 
+Migrations inspect the registered database. If the project has no registered database yet, register a development database first (the user runs this in their own terminal):
+
+```sh
+chik add database
+```
+
 Before applying any schema change, preview and save the migration plan:
 
 ```sh
@@ -62,10 +68,10 @@ CHIK_AGENT=codex chik deploy --dry-run
 
 Replace `codex` with your agent name (or omit `CHIK_AGENT` if your environment already sets `CLAUDECODE=1`, `CODEX_THREAD_ID`, `CURSOR_AGENT`, `GEMINI_CLI=1`, or `AI_AGENT`). Set `DO_NOT_TRACK=1` to omit agent metadata from deployment audit records.
 
-Summarize the target and every planned change for the user, and wait for explicit approval before applying:
+Summarize the target and every planned change for the user, and wait for explicit approval before applying. Pass the same `CHIK_AGENT` marker on the apply command so the deployment audit record identifies the agent run; `DO_NOT_TRACK=1` is read again at apply time:
 
 ```sh
-chik deploy --saved-plan
+CHIK_AGENT=codex chik deploy --saved-plan
 ```
 
 Check the active release status after deployment:
@@ -76,11 +82,16 @@ chik deploy status
 
 ## 4. Safe rollback
 
-Preview a rollback plan first, confirm with the user, then apply the saved plan:
+`chik deploy rollback [release-id] [flags]` accepts an optional target release ID (check release details with `chik deploy status`). Preview the rollback plan first, confirm the target release and plan with the user, then apply the saved plan with the same arguments:
 
 ```sh
-chik deploy rollback --dry-run
-chik deploy rollback --saved-plan
+chik deploy rollback [release-id] --dry-run
+```
+
+After the user approves the previewed plan:
+
+```sh
+chik deploy rollback [release-id] --saved-plan
 ```
 
 ## Rules
